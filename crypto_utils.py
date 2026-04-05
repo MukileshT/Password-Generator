@@ -1,13 +1,22 @@
 import os
+import sys
 import base64
+from pathlib import Path
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.fernet import Fernet
 
-SALT_FILE = "salt.key"
+def get_storage_dir() -> Path:
+    """Return the directory used for persistent vault data."""
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent
+
+
+SALT_FILE = get_storage_dir() / "salt.key"
 
 def get_salt():
-    if os.path.exists(SALT_FILE):
+    if SALT_FILE.exists():
         with open(SALT_FILE, "rb") as f:
             return f.read()
     else:

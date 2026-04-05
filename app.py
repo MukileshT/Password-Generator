@@ -2,14 +2,13 @@ import os
 import sys
 import secrets
 import string
-import json
+from pathlib import Path
 import webview
 from flask import Flask, request, jsonify, render_template
-from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
 from threading import Thread
 from models import db, PasswordEntry
-from crypto_utils import encrypt_password, decrypt_password, get_salt
+from crypto_utils import encrypt_password, decrypt_password
 
 def resource_path(relative_path):
     """ Get absolute path to resource, works for dev and for PyInstaller """
@@ -19,12 +18,21 @@ def resource_path(relative_path):
         base_path = os.path.abspath(".")
     return os.path.join(base_path, relative_path)
 
+
+def persistent_path(filename: str) -> str:
+    """Keep local app data next to the source file or packaged executable."""
+    if getattr(sys, "frozen", False):
+        base_dir = Path(sys.executable).resolve().parent
+    else:
+        base_dir = Path(__file__).resolve().parent
+    return (base_dir / filename).as_posix()
+
 app = Flask(__name__, 
             template_folder=resource_path('templates'),
             static_folder=resource_path('static'))
 
-# Use absolute path for database to avoid issues in bundled mode
-app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{os.path.join(os.path.abspath("."), "vault.db")}'
+# Use a stable path so the vault survives folder changes and packaging.
+app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{persistent_path('vault.db')}"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 CORS(app)
 
