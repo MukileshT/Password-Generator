@@ -29,8 +29,8 @@ If you want to modify or run the source code:
 
 1.  **Clone the Repository**:
     ```bash
-    git clone https://github.com/MukileshT/Password_generator.git
-    cd Password_generator
+    git clone https://github.com/MukileshT/Password-Generator.git
+    cd Password-Generator
     ```
 2.  **Create a Virtual Environment**:
     ```bash
