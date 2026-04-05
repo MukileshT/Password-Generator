@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis Vault | Secure Password Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-background"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">Aegis<span>Vault</span></div>
+            <p class="subtitle">Securely Generate and Store Your Passwords</p>
+        </header>
+
+        <main>
+            <section class="generator-card card">
+                <h2>Generate Password</h2>
+                <div class="password-display">
+                    <input type="text" id="generated-password" readonly placeholder="Your password will appear here...">
+                    <button id="copy-btn" class="icon-btn" title="Copy to Clipboard">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    </button>
+                    <button id="refresh-btn" class="icon-btn" title="Regenerate">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-refresh-cw"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                    </button>
+                </div>
+
+                <div class="settings">
+                    <div class="range-setting">
+                        <label>Length: <span id="length-val">16</span></label>
+                        <input type="range" id="length-range" min="5" max="64" value="16">
+                    </div>
+                    <div class="checkbox-settings">
+                        <label class="toggle"><input type="checkbox" id="upper" checked><span>Uppercase</span></label>
+                        <label class="toggle"><input type="checkbox" id="lower" checked><span>Lowercase</span></label>
+                        <label class="toggle"><input type="checkbox" id="digits" checked><span>Numbers</span></label>
+                        <label class="toggle"><input type="checkbox" id="symbols" checked><span>Symbols</span></label>
+                    </div>
+                </div>
+
+                <div class="save-form">
+                    <h3>Save this Password</h3>
+                    <div class="input-grid">
+                        <input type="text" id="site-name" placeholder="Website/App Name">
+                        <input type="text" id="user-name" placeholder="Username/Email">
+                        <input type="password" id="master-key" placeholder="Enter Master Password to Encrypt">
+                    </div>
+                    <button id="save-btn" class="primary-btn">Save to Vault</button>
+                </div>
+            </section>
+
+            <section class="vault-card card">
+                <div class="vault-header">
+                    <h2>Your Vault</h2>
+                    <div class="vault-actions">
+                        <button id="view-vault-btn" class="secondary-btn">Unlock Vault</button>
+                        <button id="export-vault-btn" class="secondary-btn icon-btn" title="Export JSON">
+                           Export
+                        </button>
+                        <label for="import-vault-file" class="secondary-btn icon-btn" title="Import JSON">
+                           Import
+                           <input type="file" id="import-vault-file" style="display:none" accept=".json">
+                        </label>
+                    </div>
+                </div>
+                <div id="vault-items" class="vault-items-list">
+                    <p class="empty-msg">Unlock your vault with your master password to see saved items.</p>
+                </div>
+            </section>
+        </main>
+
+        <div id="toast" class="toast">Message here</div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
